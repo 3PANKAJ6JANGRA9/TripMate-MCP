@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>TripMate AI — Your Travel Co-Pilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="TripMate home">
+      <span class="brand-mark">✈</span>
+      <span>Trip<span class="brand-accent">Mate</span><small>AI TRAVEL PLANNER</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="availability"><i></i> All systems ready</span>
+      <button class="new-trip-btn" id="newTripBtn" type="button">＋ New trip</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span></span> YOUR NEXT ADVENTURE STARTS HERE</div>
+      <h1>Travel planning,<br><span>without the guesswork.</span></h1>
+      <p>Tell TripMate where you want to go. Your AI travel team will research flights, discover stays and build a practical itinerary around your budget.</p>
+      <div class="feature-row">
+        <span>✦ Flight research</span><span>⌂ Hotel discovery</span><span>◷ Day-by-day plans</span>
+      </div>
+    </section>
+
+    <section class="planner-card" aria-labelledby="plannerTitle">
+      <div class="card-top">
+        <div>
+          <div class="step-label">LET'S PLAN</div>
+          <h2 id="plannerTitle">Where would you like to go?</h2>
+          <p>Include your starting city, dates or duration, and approximate budget.</p>
+        </div>
+        <div class="sparkle-icon">✧</div>
+      </div>
+
+      <label class="sr-only" for="userInput">Your travel request</label>
+      <textarea id="userInput" maxlength="2000" placeholder="For example: Plan a 7-day trip from Delhi to Japan for two people under ₹2 lakh, including flights, hotels and sightseeing."></textarea>
+      <div class="input-meta"><span>Be as detailed as you like</span><span id="charCount">0 / 2000</span></div>
+
+      <div class="suggestion-heading">NEED SOME INSPIRATION?</div>
+      <div class="quick-prompts">
+        <button type="button" data-prompt="Plan a 7-day Japan trip from Delhi for two people under ₹2 lakh, including flights, hotels and sightseeing."><span>🇯🇵</span> Japan getaway</button>
+        <button type="button" data-prompt="Plan a 5-day Dubai trip from Delhi with flights, comfortable hotels and sightseeing."><span>🏙️</span> Dubai escape</button>
+        <button type="button" data-prompt="Plan a 7-day Thailand trip from Delhi with budget-friendly hotels and sightseeing."><span>🏝️</span> Thailand break</button>
+        <button type="button" data-prompt="Find flight information for travel from Delhi to Tokyo."><span>✈️</span> Delhi to Tokyo</button>
+      </div>
+
+      <div class="submit-row">
+        <span class="privacy-note"><span>🔒</span> Your trip thread is saved for follow-up questions.</span>
+        <button id="sendBtn" class="primary-btn" type="button" onclick="sendMessage()">
+          <span id="btnText">Build my trip <b>→</b></span>
+          <span id="btnLoader" class="loader hidden" aria-label="Loading"></span>
+        </button>
+      </div>
+      <p class="keyboard-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate</p>
+    </section>
+
+    <section id="errorBox" class="error-box hidden" role="alert" aria-live="polite"></section>
+
+    <section id="resultSection" class="result-section hidden" aria-live="polite">
+      <div class="result-heading">
+        <div>
+          <div class="step-label">YOUR PERSONAL TRAVEL BRIEF</div>
+          <h2>Your trip plan</h2>
+          <p id="threadInfo">Conversation thread</p>
+        </div>
+        <div class="result-actions">
+          <button class="secondary-btn copy-btn" type="button" onclick="copyResult()">Copy plan</button>
+          <button class="download-btn" type="button" onclick="downloadPDF()">↓ Download PDF</button>
+        </div>
+      </div>
+      <div id="pdfContent" class="pdf-content">
+        <div class="pdf-brand">✈ TripMate AI <span>YOUR TRAVEL PLAN</span></div>
+        <h1 class="pdf-title">Your travel plan</h1>
+        <div id="resultBox" class="result-box"></div>
+      </div>
+      <div class="result-footnote">Travel details and prices can change. Confirm availability and final prices with the provider before booking.</div>
+    </section>
+  </main>
+
+  <footer><span>✈ TripMate AI</span><span>Plan thoughtfully. Travel freely.</span></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
